@@ -30,7 +30,7 @@ docs/         Screenshots and diagrams
 1. Make sure an MQTT broker is reachable (port 1883)
 2. Set environment variables: `MQTT_BROKER`, `SENDER_EMAIL`, `SENDER_PASSWORD`, `RECEIVER_EMAIL`, `ADMIN_PASSWORD`
 3. Run `python server/server.py`
-4. Open http://localhost:5000 and log in
+4. Open http://localhost:5000 in your browser (works once the server is running) and log in
 5. Flash `firmware/` to the ESP32 (set your WiFi and broker address in the firmware)
 ## Tech stack
 ESP32, FreeRTOS, MQTT, Flask, Python, Contiki Cooja, JupyterLab
