@@ -26,15 +26,14 @@ server/       Flask dashboard and MQTT client
 simulation/   Cooja simulation and JupyterLab analysis
 docs/         Screenshots and diagrams
 ```
-
 ## Run
-1. Start Mosquitto with `mosquitto -c mosquitto.conf`
-2. Run `python server/server.py`
-3. Flash `firmware/` to the ESP32
-4. Open http://localhost:5000
-
+1. Make sure an MQTT broker is reachable (port 1883)
+2. Set environment variables: `MQTT_BROKER`, `SENDER_EMAIL`, `SENDER_PASSWORD`, `RECEIVER_EMAIL`, `ADMIN_PASSWORD`
+3. Run `python server/server.py`
+4. Open http://localhost:5000 and log in
+5. Flash `firmware/` to the ESP32 (set your WiFi and broker address in the firmware)
 ## Tech stack
-ESP32, FreeRTOS, MQTT (Mosquitto), Flask, Python, Contiki Cooja, JupyterLab
+ESP32, FreeRTOS, MQTT, Flask, Python, Contiki Cooja, JupyterLab
 
 ## Author
 Tayssir Marzougui, [LinkedIn](https://linkedin.com/in/tayssir-marzougui-77ba9b342)
