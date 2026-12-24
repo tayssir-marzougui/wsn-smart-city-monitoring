@@ -7,7 +7,7 @@ Wireless sensor network (WSN) for smart-city environmental monitoring, built wit
 - Protocol comparison: MQTT vs HTTP vs ESP-NOW
 - Flask dashboard: authentication, live data, network metrics, alerts history
 - Automatic SMTP email alerts (temperature above 40°C or latency above 1500 ms)
-- 15-node network simulation in Contiki Cooja, analysed with Python (Pandas, Matplotlib)
+- 15-node network simulation in Contiki Cooja, with data collected through MQTT and HTTP
 
 ## Results
 
@@ -21,17 +21,31 @@ MQTT is the best fit: lowest latency and network load, with only 40 bits of over
 
 ## Project structure
 ```
-firmware/     ESP32 code (Arduino, FreeRTOS)
-server/       Flask dashboard and MQTT client
-simulation/   Cooja simulation and JupyterLab analysis
-docs/         Screenshots and diagrams
+main.py          Starts the broker, the collector and the dashboard (Windows)
+broker.py        MQTT broker (amqtt)
+server.py        Flask dashboard and MQTT client
+collector.py     Console monitor for the ESP32 nodes (MQTT subscriber)
+collect_data.py  Cooja simulation collector (serial socket to MQTT and CSV)
+collect_http.py  Cooja simulation collector for HTTP (CSV)
+dashboard/       Dashboard pages (HTML)
 ```
-## Run
-1. Make sure an MQTT broker is reachable (port 1883)
-2. Set environment variables: `MQTT_BROKER`, `SENDER_EMAIL`, `SENDER_PASSWORD`, `RECEIVER_EMAIL`, `ADMIN_PASSWORD`
-3. Run `python server/server.py`
-4. Open http://localhost:5000 in your browser (works once the server is running) and log in
-5. Flash `firmware/` to the ESP32 (set your WiFi and broker address in the firmware)
+
+## Run (Windows)
+1. Install dependencies: `pip install flask flask-cors paho-mqtt amqtt`
+2. Set environment variables (PowerShell):
+   ```
+   $env:MQTT_BROKER="localhost"
+   $env:ADMIN_PASSWORD="your_password"
+   $env:SENDER_EMAIL="you@gmail.com"
+   $env:SENDER_PASSWORD="your_gmail_app_password"
+   $env:RECEIVER_EMAIL="receiver@gmail.com"
+   ```
+3. Start everything: `python main.py` (broker, collector and dashboard)
+4. Open http://localhost:5000 and log in with user `admin` and your `ADMIN_PASSWORD`
+5. Flash the ESP32 firmware (set your WiFi and the broker IP in the code)
+
+Email variables are optional: without them the dashboard runs without sending emails.
+
 ## Tech stack
 ESP32, FreeRTOS, MQTT, Flask, Python, Contiki Cooja, JupyterLab
 
